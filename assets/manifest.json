@@ -1,0 +1,54 @@
+[
+  {
+    "name": "steam-header.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/header.jpg?t=1761759369"
+  },
+  {
+    "name": "steam-bg.jpg",
+    "url": "https://store.akamai.steamstatic.com/images/storepagebackground/app/1230140?t=1761759369"
+  },
+  {
+    "name": "steam-ss-00.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/ss_f9b78a7bbb22cf933a73877b58149aa61f2b1a48.1920x1080.jpg?t=1761759369"
+  },
+  {
+    "name": "steam-ss-01.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/ss_47e1f809fa56ab6d48de3c66e3147585b4ee30a2.1920x1080.jpg?t=1761759369"
+  },
+  {
+    "name": "steam-ss-02.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/ss_b1398d1db33b83830d9055d5df79f120bad9110d.1920x1080.jpg?t=1761759369"
+  },
+  {
+    "name": "steam-ss-03.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/ss_15b6e7f77df0c250efc751769c6ced3c47119a4d.1920x1080.jpg?t=1761759369"
+  },
+  {
+    "name": "steam-ss-04.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/ss_858def6c3ca14df78c350d4265fc92dd2111122c.1920x1080.jpg?t=1761759369"
+  },
+  {
+    "name": "steam-ss-05.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/ss_2602274780cd3cee2e2a6995300cd720e7a77627.1920x1080.jpg?t=1761759369"
+  },
+  {
+    "name": "steam-ss-06.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/ss_bdbf991588b1589c9efadf9351fc36521ca80e0b.1920x1080.jpg?t=1761759369"
+  },
+  {
+    "name": "steam-library.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/library_600x900.jpg"
+  },
+  {
+    "name": "steam-hero.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/library_hero.jpg"
+  },
+  {
+    "name": "steam-capsule.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/capsule_616x353.jpg"
+  },
+  {
+    "name": "steam-pagebg.jpg",
+    "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1230140/page_bg_raw.jpg?t=1761759369"
+  }
+]

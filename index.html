@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="《亚托莉 - 我亲爱的时光》沉浸式游戏介绍页" />
+  <title>ATRI - My Dear Moments | 亚托莉 - 我亲爱的时光</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring"></span>
+  </div>
+
+  <canvas id="ocean" class="ocean-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="boot" id="boot" role="status" aria-live="polite">
+    <div class="boot__visual">
+      <img src="assets/atri-portrait.jpg" alt="" class="boot__img" width="320" height="400" />
+      <div class="boot__glow"></div>
+    </div>
+    <div class="boot__panel">
+      <div class="boot__meta mono">
+        <span data-lucide="cpu" class="icon-sm"></span>
+        <span>ATRI.OS // BOOT SEQUENCE</span>
+      </div>
+      <pre class="boot__log mono" id="boot-log"></pre>
+      <div class="boot__bar"><span id="boot-bar"></span></div>
+      <p class="boot__hint mono">PERFORMANCE LEVEL: MAX</p>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#hero" data-magnetic>
+      <span class="nav__mark" aria-hidden="true"></span>
+      <span class="nav__name">ATRI</span>
+      <span class="nav__sub mono">My Dear Moments</span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#world">世界</a>
+      <a href="#atri">亚托莉</a>
+      <a href="#story">故事</a>
+      <a href="#features">体验</a>
+      <a href="#moments">时光</a>
+      <a href="#cta">获取</a>
+    </nav>
+    <button class="nav__menu" id="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <a href="#world">世界</a>
+    <a href="#atri">亚托莉</a>
+    <a href="#story">故事</a>
+    <a href="#features">体验</a>
+    <a href="#moments">时光</a>
+    <a href="#cta">获取</a>
+  </div>
+
+  <aside class="rail" aria-hidden="true">
+    <div class="rail__progress" id="rail-progress"></div>
+    <span class="rail__label mono" id="rail-label">00</span>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero" data-section="00">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="assets/atri-sky.jpg" alt="" class="hero__bg-img" data-parallax="0.18" />
+        <div class="hero__bg-mask"></div>
+      </div>
+      <div class="hero__grid">
+        <div class="hero__jp" data-reveal>あの夏の、かけがえのない記憶</div>
+        <h1 class="hero__title" data-reveal-stagger>
+          <span class="line">亚托莉</span>
+          <span class="line hero__title-em">我亲爱的时光</span>
+        </h1>
+        <p class="hero__tag" data-reveal>
+          在被海水慢慢吞没的夏日里，遇见她，也遇见未曾抵达的自己。
+        </p>
+        <div class="hero__meta mono" data-reveal>
+          <span><i data-lucide="waves" class="icon-sm"></i> VISUAL NOVEL</span>
+          <span><i data-lucide="sun" class="icon-sm"></i> SUMMER SIGNAL</span>
+          <span><i data-lucide="anchor" class="icon-sm"></i> SINKING ISLAND</span>
+        </div>
+        <a class="hero__scroll" href="#world" data-reveal data-magnetic>
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+          <span class="mono">向下 · 潜入那段夏日</span>
+          <i data-lucide="chevron-right" class="icon-sm"></i>
+        </a>
+      </div>
+      <div class="hero__art" data-reveal>
+        <div class="hero__frame">
+          <img src="assets/atri-sky.jpg" alt="亚托莉在海边的夏日肖像" class="hero__img" data-float />
+          <div class="hero__frame-glow"></div>
+          <p class="hero__art-cap mono">SIGNAL / UNIT-ATRI</p>
+        </div>
+      </div>
+      <div class="hero__coords mono" aria-hidden="true">
+        <span>N 34.2°</span>
+        <span>E 132.5°</span>
+        <span>SEA +1.84m</span>
+      </div>
+    </section>
+
+    <!-- WORLD -->
+    <section class="world section" id="world" data-section="01">
+      <div class="section__head">
+        <p class="section__kicker mono" data-reveal>
+          <i data-lucide="map" class="icon-sm"></i> WORLD · 沉没的夏
+        </p>
+        <h2 class="section__title display" data-reveal>海平面日复一日上涨。<br />岛屿一点点下沉。</h2>
+      </div>
+      <div class="world__body">
+        <p class="world__lead" data-reveal>
+          这是一个被未来淹没的夏天——空气里有咸味，风里有蝉鸣的余韵，而时间仍固执地朝前走。
+          屋檐、街道、记忆，都开始学会与潮水共处。
+        </p>
+        <p class="world__aside display" data-reveal>
+          在即将消失的故乡，有人归来，有人等待，也有一份不该存在的温柔，正悄然登陆。
+        </p>
+      </div>
+      <div class="world__strip" id="world-strip">
+        <article class="world__card" data-reveal data-magnetic-soft>
+          <div class="world__media">
+            <img src="assets/steam-ss-00.jpg" alt="被海水环绕的校舍与标题画面" loading="lazy" />
+          </div>
+          <div class="world__info">
+            <span class="mono world__coord">34.21N / HARBOR SCHOOL</span>
+            <h3>港湾与校舍</h3>
+            <p>潮水改写堤岸线。熟悉的建筑一日日变矮，倒影却越来越长。</p>
+          </div>
+        </article>
+        <article class="world__card world__card--offset" data-reveal data-magnetic-soft>
+          <div class="world__media">
+            <img src="assets/steam-ss-01.jpg" alt="游戏场景截图" loading="lazy" />
+          </div>
+          <div class="world__info">
+            <span class="mono world__coord">34.18N / TOWN</span>
+            <h3>小镇日常</h3>
+            <p>街道学会与水面共处。日常仍在，只是更靠近潮汐的呼吸。</p>
+          </div>
+        </article>
+        <article class="world__card" data-reveal data-magnetic-soft>
+          <div class="world__media">
+            <img src="assets/steam-ss-02.jpg" alt="游戏场景截图" loading="lazy" />
+          </div>
+          <div class="world__info">
+            <span class="mono world__coord">34.15N / SHORE</span>
+            <h3>海岸线</h3>
+            <p>脚印被浪线一笔一笔抹去。夏日把一切都变成值得珍藏的瞬间。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ATRI -->
+    <section class="atri section" id="atri" data-section="02">
+      <div class="atri__layout">
+        <div class="atri__portrait" data-reveal>
+          <div class="atri__frame">
+            <div class="atri__stripe" aria-hidden="true"></div>
+            <img src="assets/atri-portrait.jpg" alt="亚托莉立绘：水手服与微笑" class="atri__img" data-float />
+            <div class="atri__shine" aria-hidden="true"></div>
+            <p class="mono atri__id">ID · ATRI // HIGH PERFORMANCE</p>
+          </div>
+          <div class="atri__thumbs">
+            <button type="button" class="atri__thumb is-active" data-src="assets/atri-portrait.jpg" aria-label="立绘 1">
+              <img src="assets/atri-portrait.jpg" alt="" loading="lazy" />
+            </button>
+            <button type="button" class="atri__thumb" data-src="assets/atri-close.jpg" aria-label="立绘 2">
+              <img src="assets/atri-close.jpg" alt="" loading="lazy" />
+            </button>
+            <button type="button" class="atri__thumb" data-src="assets/atri-sunset.jpg" aria-label="立绘 3">
+              <img src="assets/atri-sunset.jpg" alt="" loading="lazy" />
+            </button>
+          </div>
+        </div>
+        <div class="atri__copy">
+          <p class="section__kicker mono" data-reveal>
+            <i data-lucide="bot" class="icon-sm"></i> キャラクター · アトリ
+          </p>
+          <h2 class="section__title display" data-reveal>她自称<br />「高性能机器人」。</h2>
+          <p data-reveal>
+            没有真正的“心”，却有着比谁都鲜明的情绪轮廓——倔强、率直、偶尔理直气壮，又会在不经意间，把人捂得发热。
+          </p>
+          <p data-reveal>
+            她寻找着自己存在的意义；而在每一次拌嘴、每一次并肩、每一次望向海平线的沉默里，答案似乎正慢慢成形。
+          </p>
+          <div class="atri__perf" data-reveal>
+            <i data-lucide="sparkles" class="icon-sm"></i>
+            <span class="mono">PERFORMANCE LEVEL: MAX</span>
+            <span class="atri__perf-line" aria-hidden="true"></span>
+            <span>她这样宣告。于是整个夏天，都被她点亮。</span>
+          </div>
+          <ul class="atri__traits" data-reveal>
+            <li><i data-lucide="heart-pulse" class="icon-sm"></i> 机械的体温</li>
+            <li><i data-lucide="message-circle" class="icon-sm"></i> 率直的对话</li>
+            <li><i data-lucide="circuit-board" class="icon-sm"></i> 寻觅存在意义</li>
+            <li><i data-lucide="sunrise" class="icon-sm"></i> 夏日的光</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story section" id="story" data-section="03">
+      <div class="story__visual" data-reveal>
+        <img src="assets/atri-underwater.jpg" alt="海底中相拥的两人" class="story__img" data-parallax="0.12" />
+        <div class="story__visual-mask"></div>
+        <p class="story__quote display">什么才值得被记住，<br />什么才值得被守护。</p>
+      </div>
+      <div class="story__main">
+        <p class="section__kicker mono" data-reveal>
+          <i data-lucide="book-open" class="icon-sm"></i> ストーリー · 再会と始まり
+        </p>
+        <h2 class="section__title display" data-reveal>归乡。相遇。<br />有限的夏日。</h2>
+        <div class="story__text">
+          <p data-reveal>
+            男孩回到渐渐下沉的故乡小岛。熟悉的海风仍在，熟悉的风景却一天天变矮。
+          </p>
+          <p data-reveal>
+            然后，他遇见了她——名为亚托莉的机器人少女。一场不期而至的相遇，将日常改写成命运的前奏。
+          </p>
+          <p data-reveal>
+            在有限的夏日与无限的潮汐之间，他们要一起寻找答案。故事请在游玩中亲自抵达——此处不剧透。
+          </p>
+        </div>
+        <div class="story__rule" data-reveal aria-hidden="true"></div>
+        <div class="story__shots" data-reveal>
+          <img src="assets/steam-ss-03.jpg" alt="故事场景" loading="lazy" />
+          <img src="assets/steam-ss-04.jpg" alt="故事场景" loading="lazy" />
+          <img src="assets/steam-ss-05.jpg" alt="故事场景" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features section" id="features" data-section="04">
+      <div class="section__head">
+        <p class="section__kicker mono" data-reveal>
+          <i data-lucide="compass" class="icon-sm"></i> 体験 · 四つの光
+        </p>
+        <h2 class="section__title display" data-reveal>沉浸式视觉小说体验</h2>
+      </div>
+      <div class="features__grid">
+        <article class="feature" data-reveal data-magnetic-soft>
+          <div class="feature__media">
+            <img src="assets/steam-ss-06.jpg" alt="分支叙事相关画面" loading="lazy" />
+          </div>
+          <div class="feature__body">
+            <i data-lucide="git-branch"></i>
+            <h3>分岐の物語 · 选择即命运</h3>
+            <p>每一次对话、每一次抉择，都会在时间的水面留下不同涟漪。多线叙事，带你走向只属于你的夏日结局。</p>
+          </div>
+        </article>
+        <article class="feature feature--shift" data-reveal data-magnetic-soft>
+          <div class="feature__media">
+            <img src="assets/atri-piano.jpg" alt="钢琴旁的温馨 CG" loading="lazy" />
+          </div>
+          <div class="feature__body">
+            <i data-lucide="image"></i>
+            <h3>刻印のCG · 被定格的心跳</h3>
+            <p>关键画面以精致 CG 凝固：浪花、灯火、侧脸与沉默。那些瞬间，会在记忆里反复回放。</p>
+          </div>
+        </article>
+        <article class="feature" data-reveal data-magnetic-soft>
+          <div class="feature__media">
+            <img src="assets/atri-sunset.jpg" alt="夕阳下的亚托莉" loading="lazy" />
+          </div>
+          <div class="feature__body">
+            <i data-lucide="audio-lines"></i>
+            <h3>夏のサウンド · 海与旋律</h3>
+            <p>从潮声到钢琴，从日常的轻快到夜色的低回——原声为情绪铺轨，让每一幕都可被听见。</p>
+          </div>
+        </article>
+        <article class="feature feature--shift" data-reveal data-magnetic-soft>
+          <div class="feature__media">
+            <img src="assets/atri-party.jpg" alt="角色群像欢庆画面" loading="lazy" />
+          </div>
+          <div class="feature__body">
+            <i data-lucide="users"></i>
+            <h3>大切な人々 · 岛上的人们</h3>
+            <p>故乡仍有牵绊、欢笑与温柔的日常。角色群像让小岛真正“活”起来，也让告别更有重量。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MOMENTS -->
+    <section class="moments section" id="moments" data-section="05">
+      <div class="section__head">
+        <p class="section__kicker mono" data-reveal>
+          <i data-lucide="aperture" class="icon-sm"></i> モーメント · 四帧诗
+        </p>
+        <h2 class="section__title display" data-reveal>被潮水保存的瞬间</h2>
+      </div>
+      <div class="moments__masonry">
+        <figure class="moment moment--wide" data-reveal>
+          <div class="moment__visual">
+            <img src="assets/atri-sky.jpg" alt="海边夏日的亚托莉" loading="lazy" data-kenburns />
+          </div>
+          <figcaption>
+            <span class="mono">海辺 · SHORE</span>
+            <p>赤足踩过温热细沙，浪线一笔一笔改写脚印。她跑在前面，笑声被风拆成碎光。</p>
+          </figcaption>
+        </figure>
+        <figure class="moment moment--tall" data-reveal>
+          <div class="moment__visual">
+            <img src="assets/atri-underwater.jpg" alt="海底光柱中的两人" loading="lazy" data-kenburns />
+          </div>
+          <figcaption>
+            <span class="mono">深海 · DEPTH</span>
+            <p>光从海面倾泻而下。无人说话也好——相拥本身，已是完整的句子。</p>
+          </figcaption>
+        </figure>
+        <figure class="moment" data-reveal>
+          <div class="moment__visual">
+            <img src="assets/atri-sunset.jpg" alt="夕阳中的亚托莉" loading="lazy" data-kenburns />
+          </div>
+          <figcaption>
+            <span class="mono">残照 · SUNSET</span>
+            <p>晚霞把发梢染成金色。她回望你的那一秒，像把整个夏天按了暂停。</p>
+          </figcaption>
+        </figure>
+        <figure class="moment" data-reveal>
+          <div class="moment__visual">
+            <img src="assets/atri-piano.jpg" alt="室内钢琴旁的温馨时刻" loading="lazy" data-kenburns />
+          </div>
+          <figcaption>
+            <span class="mono">日常 · HOME</span>
+            <p>廊下的光、琴键的轻响、门扉开合的温度。奇迹常常长在最普通的日子里。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta section" id="cta" data-section="06">
+      <div class="cta__bg" aria-hidden="true">
+        <img src="assets/atri-kv.jpg" alt="" class="cta__bg-img" data-parallax="0.08" />
+        <div class="cta__bg-mask"></div>
+      </div>
+      <div class="cta__inner">
+        <p class="cta__log mono" data-reveal>
+          <i data-lucide="terminal" class="icon-sm"></i>
+          BUILD 1.0.0 · MEMORY INTEGRITY OK · READY
+        </p>
+        <h2 class="cta__title display" data-reveal>夏日不会永远停留。<br />但你仍可抵达那座岛。</h2>
+        <p class="cta__text" data-reveal>
+          遇见她，把时光重新过一遍。让“亲爱的时光”，从这一刻开始。
+        </p>
+        <div class="cta__actions" data-reveal>
+          <a class="btn btn--coral" href="https://store.steampowered.com/app/1230140/ATRI_My_Dear_Moments/" target="_blank" rel="noopener noreferrer" data-magnetic>
+            <i data-lucide="play" class="icon-sm"></i>
+            <span>立即体验</span>
+            <i data-lucide="arrow-up-right" class="icon-sm"></i>
+          </a>
+          <a class="btn btn--ghost" href="https://atri-mdm.com/" target="_blank" rel="noopener noreferrer" data-magnetic>
+            <i data-lucide="external-link" class="icon-sm"></i>
+            <span>官方站点</span>
+          </a>
+        </div>
+        <p class="cta__note mono" data-reveal>多平台发售信息请以官方公布为准 · 打开那段不会褪色的夏</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/steam-header.jpg" alt="ATRI header" class="footer__logo" width="460" height="215" loading="lazy" />
+        <span class="mono">My Dear Moments</span>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <p class="mono footer__label">Navigate</p>
+          <a href="#world">世界</a>
+          <a href="#atri">亚托莉</a>
+          <a href="#story">故事</a>
+          <a href="#features">体验</a>
+        </div>
+        <div>
+          <p class="mono footer__label">Experience</p>
+          <a href="#moments">时光</a>
+          <a href="#cta">获取</a>
+          <a href="https://atri-mdm.com/" target="_blank" rel="noopener noreferrer">官网</a>
+        </div>
+        <div>
+          <p class="mono footer__label">Meta</p>
+          <span>Visual Novel</span>
+          <span>Frontwing / ANIPLEX.EXE</span>
+          <span>Fan tribute intro page</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom mono">
+      <span><i data-lucide="copyright" class="icon-sm"></i> 非官方粉丝向介绍页 · 图像版权归 Aniplex / Frontwing 等原权利方所有</span>
+      <span>Images via Steam &amp; public promotional art</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
